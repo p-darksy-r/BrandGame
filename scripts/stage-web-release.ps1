@@ -54,7 +54,7 @@ try {
 
     $stageRelative = 'artifacts/staging/web-release-' + [guid]::NewGuid().ToString('N')
     $stage = Get-WorkspacePath -Root $projectRoot -RelativePath $stageRelative
-    $stagedApp = Join-Path $stage 'app'
+    $stagedApp = Join-Path $stage 'src'
     [IO.Directory]::CreateDirectory($stagedApp) | Out-Null
     $stagedGame = Join-Path $stagedApp 'BrandGame.exe'
     $stagedUpdater = Join-Path $stage 'update.exe'
@@ -66,13 +66,12 @@ try {
         throw 'Os executaveis fornecidos diferem dos ficheiros oficiais da release 3.9.0.'
     }
 
-    # Export only the files committed under src/web, including all offline assets.
+    # Extract src/web directly into the staged app so the offline assets need only one directory move.
     $webArchive = Join-Path $stage 'web.zip'
     & git -C $projectRoot archive --format=zip "--output=$webArchive" $revision -- src/web
     if ($LASTEXITCODE -ne 0) { throw 'Falhou a exportacao de src/web a partir do commit.' }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::ExtractToDirectory($webArchive, $stage)
-    [IO.Directory]::Move((Join-Path $stage 'src/web'), (Join-Path $stagedApp 'web'))
     $shortRevision = & git -C $projectRoot rev-parse --short $revision
     if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel identificar a revisao.' }
     [ordered]@{
