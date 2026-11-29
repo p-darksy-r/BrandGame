@@ -1,6 +1,12 @@
 <!-- Copyright (c) 2026 p-darksy-r. BrandGame. -->
 # Validação
 
+## Versão 3.11.0
+
+- Passaram os 33 cenários no Microsoft Edge. O ensaio offline abriu o nível 11 de Comida e bebidas pelo menu. Sair do nível, consultar uma categoria completa e abrir as salas personalizadas conservou a gravação inicial.
+- Os testes dos atalhos verificam o nível 1 numa campanha nova, a passagem do 10 para o 11 após reabrir o jogo, os níveis 91–100 numa categoria concluída e o progresso importado. Também verificam o teclado, o painel a 320 píxeis e a chegada tardia da gravação no Windows.
+- Neste PC passaram os 28 testes web, os 21 do atualizador local, os 5 de assinatura e os 3 de diagnóstico. O Controlo de Aplicações do Windows bloqueou o arranque dos dois conjuntos de testes .NET compilados localmente. Os resultados do CI e do ensaio dos executáveis distribuídos acompanham a [versão 3.11.0](https://github.com/p-darksy-r/BrandGame/releases/tag/v3.11.0).
+
 ## Versão 3.10.0
 
 - Passaram os 29 testes no Edge. A campanha avança do nível 10 para o 11, regressa à página 11–20 e termina no 100. Os testes também verificam o total de gravações, a recuperação das regras da sala personalizada e a conservação do recorde depois de uma tentativa falhada.

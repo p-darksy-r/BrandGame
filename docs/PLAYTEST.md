@@ -1,9 +1,9 @@
 <!-- Copyright (c) 2026 p-darksy-r. BrandGame. -->
-# Jogar BrandGame 3.10.0
+# Jogar BrandGame 3.11.0
 
 ## Windows
 
-Extrai `BrandGame-3.10.0-win-x64.zip` e abre `app/BrandGame.exe`. Mantém `app/web` junto do executável. O runtime .NET está incluído; é necessário o Microsoft Edge WebView2 Runtime. O jogo inclui interface, fontes e logótipos locais e funciona sem Internet depois de instalado o WebView2. Podes redimensionar ou maximizar a janela.
+Extrai `BrandGame-3.11.0-win-x64.zip` e abre `app/BrandGame.exe`. Mantém `app/web` junto do executável. O runtime .NET está incluído; é necessário o Microsoft Edge WebView2 Runtime. O jogo inclui interface, fontes e logótipos locais e funciona sem Internet depois de instalado o WebView2. Podes redimensionar ou maximizar a janela.
 
 Os executáveis usam uma assinatura de desenvolvimento autoassinada. A assinatura identifica esta build, mas não garante aceitação pelo Windows noutros computadores. Se SmartScreen, Smart App Control ou uma política empresarial bloquearem a execução, podes abrir `app/web/index.html` no navegador a partir da própria instalação. Não é pedido aos jogadores que instalem certificados.
 
@@ -11,7 +11,7 @@ Se apenas o `update.exe` estiver bloqueado, fecha o jogo e extrai o ZIP Windows 
 
 ## Navegador
 
-Extrai `BrandGame-3.10.0-web.zip` e abre `web/index.html` no navegador. Não é necessário executar um EXE, instalar certificados ou ter o SDK .NET. Este modo usa o armazenamento local do navegador e tem progresso separado da aplicação Windows. Os recursos estão incluídos; podes jogar sem Internet. Mantém a pasta no mesmo local para continuar a usar o mesmo armazenamento do navegador.
+Extrai `BrandGame-3.11.0-web.zip` e abre `web/index.html` no navegador. Não é necessário executar um EXE, instalar certificados ou ter o SDK .NET. Este modo usa o armazenamento local do navegador e tem progresso separado da aplicação Windows. Os recursos estão incluídos; podes jogar sem Internet. Mantém a pasta no mesmo local para continuar a usar o mesmo armazenamento do navegador.
 
 ## Consultar a versão no jogo
 
@@ -36,6 +36,12 @@ Em **Definições**, escolhe português de Portugal, inglês ou espanhol e um do
 A opção de movimento reduzido desativa animações e tremores. A preferência de movimento reduzido do sistema também é respeitada. Usa **Tab** e **Shift+Tab** para percorrer os controlos com foco visível. As antigas opções de FPS e VSync foram removidas porque não controlavam a apresentação do WebView2.
 
 São 528 entradas em cinco categorias, com 100 níveis por categoria. Em moda e alimentação, podes jogar dois níveis consecutivos sem encontrar a mesma marca. Salas antigas com identificadores indisponíveis mantêm os dados e mostram um aviso antes de começar. O criador de salas apresenta os identificadores locais disponíveis.
+
+## Retomar uma categoria
+
+No menu principal, escolhe uma categoria em **O teu progresso** para começar o próximo nível por concluir. Por exemplo, se já passaste os dez primeiros níveis de **Comida e bebidas**, o atalho começa o nível 11. Numa categoria nova, começas no nível 1. Depois de completares os 100 níveis, o mesmo atalho abre a lista nos níveis 91 a 100 para consultares os recordes ou repetires uma partida.
+
+Para escolheres o nível antes de jogar, usa **Vamos jogar** e escolhe a categoria. A lista abre na página que contém o próximo nível por concluir. O atalho **Salas personalizadas** leva-te às tuas salas.
 
 ## Avançar ou voltar a jogar
 

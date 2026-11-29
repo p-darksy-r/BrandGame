@@ -73,9 +73,9 @@ Cada versão concluída recebe uma nova tag `vX.Y.Z` no commit correspondente do
 
 ## Publicar alterações que só afetam o jogo web
 
-A versão 3.10.0 usa os executáveis assinados que já foram distribuídos no ZIP Windows 3.9.0. O comportamento dos níveis vem dos ficheiros em `src/web`. O número da distribuição aparece dentro do jogo e em `app/build-info.json`.
+As versões 3.10.0 e 3.11.0 usam os executáveis assinados que já foram distribuídos no ZIP Windows 3.9.0. O comportamento dos níveis vem dos ficheiros em `src/web`. O número da distribuição aparece dentro do jogo e em `app/build-info.json`.
 
-Num checkout limpo da versão a publicar, com as dependências instaladas, indica a pasta extraída do ZIP Windows oficial 3.9.0. Esta pasta tem de conter `update.exe` e `app/BrandGame.exe`.
+Num checkout limpo da versão a publicar, com as dependências instaladas, indica a pasta extraída do ZIP Windows oficial 3.9.0 ou uma instalação posterior com os mesmos executáveis. Esta pasta tem de conter `update.exe` e `app/BrandGame.exe`.
 
 ```powershell
 .\scripts\stage-web-release.ps1 -BaseInstallRoot 'D:\Downloads\BrandGame-3.9.0'

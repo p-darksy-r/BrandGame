@@ -30,7 +30,7 @@ O lançador em execução não é substituído. Para atualizar o próprio `updat
 
 Descarrega o ZIP Windows da [release oficial](https://github.com/p-darksy-r/BrandGame/releases). Podes comparar o resultado de `Get-FileHash -Algorithm SHA256` com o ficheiro `.sha256` da mesma versão. Fecha o jogo, extrai o ZIP numa pasta nova e abre `app/BrandGame.exe`. O jogo continua a usar a gravação em `%APPDATA%/BrandGame`. Conserva a instalação anterior até confirmares o resultado. Se o Windows bloquear o jogo, abre `app/web/index.html` no navegador a partir da pasta instalada. Podes importar o `save.json` da aplicação nas definições.
 
-O pacote 3.10.0 atualiza a parte web da aplicação e conserva os executáveis assinados incluídos na 3.9.0. A versão do jogo aparece nas definições. As propriedades de `BrandGame.exe` no Windows continuam a identificar o anfitrião nativo como 3.9.0 e as de `update.exe` identificam o lançador como 3.8.0. Quem já tem esse lançador só precisa de fechar o jogo e executar o atualizador habitual.
+Os pacotes 3.10.0 e 3.11.0 atualizam a parte web da aplicação e usam os executáveis assinados distribuídos na 3.9.0. A versão do jogo aparece nas definições. As propriedades de `BrandGame.exe` no Windows continuam a identificar o anfitrião nativo como 3.9.0 e as de `update.exe` identificam o lançador como 3.8.0. Quem já tem esse lançador só precisa de fechar o jogo e executar o atualizador habitual.
 
 ## Desenvolvimento e pacote local
 
@@ -39,7 +39,7 @@ O pacote 3.10.0 atualiza a parte web da aplicação e conserva os executáveis a
 Um pacote já descarregado pode ser instalado sem rede, mantendo a verificação:
 
 ```powershell
-.\update.exe --install-package BrandGame-3.4.0-win-x64.zip --manifest release-manifest.json --signature release-manifest.sig --no-pause
+.\update.exe --install-package BrandGame-3.11.0-win-x64.zip --manifest release-manifest.json --signature release-manifest.sig --no-pause
 ```
 
 Não há opção para aceitar um pacote sem assinatura, trocar a chave de confiança pela linha de comandos ou forçar um downgrade.

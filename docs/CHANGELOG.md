@@ -1,6 +1,12 @@
 <!-- Copyright (c) 2026 p-darksy-r. BrandGame. -->
 # Histórico de versões
 
+## 3.11.0 — 2026-11-29
+
+- O painel **O teu progresso** permite começar o próximo nível de cada categoria e abrir a lista de salas personalizadas.
+- A escolha de categoria em **Vamos jogar** abre a página que contém o próximo nível por concluir. Nas categorias completas, os atalhos abrem a página dos níveis 91 a 100 para rever recordes ou voltar a jogar.
+- O jogo usa os níveis desbloqueados da gravação existente, incluindo o progresso importado. O formato das gravações e das preferências é o mesmo da versão 3.10.0.
+
 ## 3.10.0 — 2026-11-29
 
 - O resultado de uma vitória na campanha permite começar o nível seguinte. Podes repetir uma partida da campanha ou uma sala personalizada diretamente do resultado.

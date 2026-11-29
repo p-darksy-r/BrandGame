@@ -82,6 +82,7 @@ test('a native save with a recovery pointer transfers a campaign while keeping b
         const save = createDefaultSaveData();
         save.gameVersion = '3.7.0';
         save._brandGameRestoreSlot = 1;
+        save.language = 'es';
         save.globalScore = 199;
         save.levelsUnlocked.food = 9;
         return JSON.stringify(save);
@@ -94,4 +95,9 @@ test('a native save with a recovery pointer transfers a campaign while keeping b
     expect(await page.evaluate(() => GAME_STATE.saveData.globalScore)).toBe(199);
     expect(await page.evaluate(() => loadPreviousProgress().then(save => save.globalScore))).toBe(42);
     expect(await page.evaluate(() => localStorage.getItem('brandgame_savedata'))).not.toContain('_brandGameRestoreSlot');
+    await page.locator('#btn-settings-back').click();
+    const food = page.locator('#category-summary-list [data-progress-category="food"]');
+    await expect(food).toHaveAccessibleName(/Comida y bebida.*Jugar el nivel 9/i);
+    await food.click();
+    await expect(page.locator('#gameplay-level-context')).toHaveText('Comida y bebida · Nivel 9');
 });

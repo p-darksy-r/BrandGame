@@ -7,6 +7,10 @@ const UI_CATEGORIES = [
     { id: 'media', label: 'Media & Fun', desc: 'Entertainment, gaming, and logos.' }
 ];
 
+function roomCountLabel(count) {
+    return count === 1 ? t('1 room') : t('{count} rooms', { count });
+}
+
 function renderCategoryCards() {
     const grid = document.getElementById('category-cards-grid');
     if (!grid) return;
@@ -20,20 +24,22 @@ function renderCategoryCards() {
         card.type = 'button';
         card.className = 'category-card';
         card.dataset.category = cat.id;
-        card.innerHTML = `<span class="icon-tile">${uiIcon(cat.id)}</span><div><h3>${t(cat.label)}</h3><p>${t(cat.desc)}</p></div><div class="card-bottom"><span>${custom ? t('{count} rooms', { count }) : t('{count} / 100 completed', { count })}</span>${uiIcon('arrow')}</div>`;
-        card.addEventListener('click', () => custom ? selectCustomCategory() : selectCategory(cat.id, cat.label));
+        card.innerHTML = `<span class="icon-tile">${uiIcon(cat.id)}</span><div><h3>${t(cat.label)}</h3><p>${t(cat.desc)}</p></div><div class="card-bottom"><span>${custom ? roomCountLabel(count) : t('{count} / 100 completed', { count })}</span>${uiIcon('arrow')}</div>`;
+        card.addEventListener('click', () => custom ? selectCustomCategory() : selectCategory(cat.id));
         grid.appendChild(card);
     });
 }
 
-function selectCategory(catId, catLabel) {
+function selectCategory(catId, { playNext = false } = {}) {
     GAME_STATE.currentCategory = catId;
-    const label = UI_CATEGORIES.find(cat => cat.id === catId)?.label || catLabel;
+    const label = UI_CATEGORIES.find(cat => cat.id === catId).label;
     const title = document.getElementById('level-category-title');
     if (title) title.textContent = t(label);
     const badge = document.getElementById('level-category-badge');
     if (badge) badge.textContent = t('Local collection');
-    showCampaignLevelList();
+    const unlocked = GAME_STATE.saveData.levelsUnlocked[catId];
+    if (playNext && unlocked <= 100) launchLevel(unlocked);
+    else showCampaignLevelList(Math.min(unlocked, 100));
 }
 
 function showCampaignLevelList(level = 1) {

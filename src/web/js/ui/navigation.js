@@ -2,6 +2,7 @@
 
 function showScreen(screenId) {
     if (screenId === "screen-main-menu") renderMainMenuProgress();
+    if (screenId === "screen-categories") renderCategoryCards();
     if (screenId === "screen-report") {
         document.getElementById("practice-missed-btn").classList.toggle("hidden", !GAME_STATE.missedBrands.length);
     }
@@ -42,29 +43,6 @@ function updateGlobalStatsHUD() {
     if (starsEl) starsEl.textContent = globalStars;
     const scoreEl = document.getElementById("global-score");
     if (scoreEl) scoreEl.textContent = GAME_STATE.saveData.globalScore + (GAME_STATE.saveData.customScore || 0);
-}
-
-function renderMainMenuProgress() {
-    const counter = document.getElementById('catalog-entry-count');
-    if (counter) {
-        const count = Object.values(BRAND_DATABASE).reduce((total, brands) => total + brands.length, 0);
-        counter.textContent = t('{count} brand entries', { count });
-    }
-    const list = document.getElementById('category-summary-list');
-    if (!list) return;
-    list.innerHTML = '';
-    document.getElementById('legacy-progress-note')?.classList.toggle('hidden', !hasLegacyCompletions(GAME_STATE.saveData));
-    UI_CATEGORIES.forEach(category => {
-        const completed = Math.max(0, Math.min(100, (GAME_STATE.saveData.levelsUnlocked[category.id] || 1) - 1));
-        const item = document.createElement('div');
-        item.className = 'progress-item';
-        item.innerHTML = `<span class="progress-icon">${uiIcon(category.id)}</span><div class="progress-label"><span>${t(category.label)}</span><small>${completed} / 100</small></div><div class="progress-track" role="progressbar" aria-label="${t(category.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${completed}"><span style="width:${completed}%"></span></div>`;
-        list.appendChild(item);
-    });
-    const custom = document.createElement('div');
-    custom.className = 'progress-item custom-summary';
-    custom.innerHTML = `<span class="progress-icon">${uiIcon('custom')}</span><div class="progress-label"><span>${t('Custom Arena')}</span><small>${t('{count} rooms', { count: GAME_STATE.saveData.customLevels.length })}</small></div><span class="helper">${t('Your rooms, your rules.')}</span>`;
-    list.appendChild(custom);
 }
 
 function populatePageSelectDropdown() {

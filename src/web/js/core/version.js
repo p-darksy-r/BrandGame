@@ -1,2 +1,2 @@
 // Generated from VERSION.
-const GAME_VERSION = "3.10.0";
+const GAME_VERSION = "3.11.0";

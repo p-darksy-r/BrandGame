@@ -157,7 +157,7 @@ test('retry reopens the same custom room with its timer, theme and score rules',
 test('clearing the final campaign level offers replay and returns to page ten', async ({ page }) => {
     await openCategory(page, 'food', { levelsUnlocked: { food: 100 } });
     const picker = page.locator('#select-level-page');
-    await picker.selectOption('9');
+    await expect(picker).toHaveValue('9');
     await page.locator('#level-buttons-grid button').last().click();
     for (let i = 0; i < 12; i++) await answerRound(page);
     await expect(page.locator('#report-stars')).toHaveText('★★★');

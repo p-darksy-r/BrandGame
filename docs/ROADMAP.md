@@ -51,6 +51,10 @@
 
 - Avanço direto na campanha, repetição de níveis e salas pelo ecrã de resultado e regresso à página do nível em jogo.
 
+## Implementadas na versão 3.11.0
+
+- Atalhos no menu para retomar cada categoria e abrir as salas personalizadas. A lista de níveis abre na página correspondente ao progresso do jogador.
+
 ## Próximas prioridades
 
 1. **Facilitar a instalação Windows.** Distribuir com um certificado publicamente reconhecido ou pela Microsoft Store e testar a instalação num PC sem o certificado de desenvolvimento.

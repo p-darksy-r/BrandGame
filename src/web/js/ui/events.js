@@ -6,10 +6,7 @@ function safeAddEventListener(id, event, callback) {
 }
 
 function setupEventHandlers() {
-    safeAddEventListener("btn-menu-start", "click", () => {
-        renderCategoryCards();
-        showScreen("screen-categories");
-    });
+    safeAddEventListener("btn-menu-start", "click", () => showScreen("screen-categories"));
 
     safeAddEventListener("btn-menu-settings", "click", () => {
         syncSettingsPanel();
@@ -49,7 +46,6 @@ function setupEventHandlers() {
         GAME_STATE.roundStatus = "idle";
         GAME_STATE.roundToken++;
         if (GAME_STATE.currentCategory === "custom") {
-            renderCategoryCards();
             showScreen("screen-categories");
         } else {
             showCampaignLevelList(GAME_STATE.currentLevel);
