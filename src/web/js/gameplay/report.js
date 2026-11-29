@@ -1,5 +1,21 @@
 /* BrandGame - https://github.com/p-darksy-r/BrandGame - Copyright (c) 2026 p-darksy-r */
 
+function updateReportActions(stars) {
+    const nextButton = document.getElementById('btn-report-next');
+    if (!nextButton) return;
+    const { currentCategory, currentLevel, saveData } = GAME_STATE;
+    const custom = currentCategory === 'custom';
+    const canAdvance = !custom && stars > 0 && currentLevel < 100 && currentLevel < saveData.levelsUnlocked[currentCategory];
+    nextButton.disabled = !canAdvance;
+    nextButton.classList.toggle('hidden', !canAdvance);
+
+    const retry = document.getElementById('btn-report-retry');
+    retry.classList.toggle('primary', !canAdvance);
+    retry.classList.toggle('secondary', canAdvance);
+    retry.lastElementChild.dataset.i18n = custom ? 'Replay room' : 'Replay level';
+    document.getElementById('btn-report-continue').lastElementChild.dataset.i18n = custom ? 'Back to rooms' : 'Back to levels';
+}
+
 function triggerLevelEnd(completed) {
     if (GAME_STATE.levelRecorded) return;
     GAME_STATE.levelRecorded = true;
@@ -18,6 +34,17 @@ function triggerLevelEnd(completed) {
     const difficulty = isCustom ? GAME_STATE.saveData.customLevels[GAME_STATE.currentLevel]?.difficulty : GAME_STATE.saveData.difficulty;
     const recorded = recordLevelResult(GAME_STATE.saveData, GAME_STATE.currentCategory, GAME_STATE.currentLevel,
         difficulty, GAME_STATE.currentLevelCorrectCount, totalBrands, completed, GAME_STATE.currentLevelScore, GAME_STATE.currentLevelElapsedMs);
+
+    const reason = document.getElementById('report-failure-reason');
+    if (reason) {
+        reason.classList.toggle('hidden', recorded.stars > 0);
+        reason.textContent = '';
+        if (!recorded.stars) {
+            reason.textContent = completed
+                ? t('You needed at least {required} out of {total} to pass.', { required: minimumCorrectToPass(totalBrands), total: totalBrands })
+                : t('You ran out of lives.');
+        }
+    }
 
     const reportHeader = document.querySelector("#screen-report h2");
 
@@ -61,6 +88,7 @@ function triggerLevelEnd(completed) {
     if (highEl) highEl.textContent = t('{score} pts · {time}', { score: recorded.best.bestScore, time: formatBestTime(recorded.best.bestTimeMs) });
 
     sendNativeRequest({ Action: "write_save", Data: GAME_STATE.saveData });
+    updateReportActions(recorded.stars);
     updateGlobalStatsHUD();
     showScreen("screen-report");
 }

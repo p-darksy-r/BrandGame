@@ -52,7 +52,7 @@ function setupEventHandlers() {
             renderCategoryCards();
             showScreen("screen-categories");
         } else {
-            showScreen("screen-levels");
+            showCampaignLevelList(GAME_STATE.currentLevel);
         }
     });
 
@@ -68,12 +68,23 @@ function setupEventHandlers() {
     safeAddEventListener("btn-gameplay-hint", "click", buyTextClue);
     safeAddEventListener("btn-gameplay-reveal-char", "click", buyLetterClue);
 
+    safeAddEventListener("btn-report-next", "click", () => {
+        if (document.body.dataset.screen === "screen-report" && GAME_STATE.levelRecorded) {
+            launchLevel(GAME_STATE.currentLevel + 1);
+        }
+    });
+
+    safeAddEventListener("btn-report-retry", "click", () => {
+        if (document.body.dataset.screen !== "screen-report" || !GAME_STATE.levelRecorded) return;
+        if (GAME_STATE.currentCategory === "custom") launchCustomLevel(GAME_STATE.currentLevel);
+        else launchLevel(GAME_STATE.currentLevel);
+    });
+
     safeAddEventListener("btn-report-continue", "click", () => {
         if (GAME_STATE.currentCategory === "custom") {
             selectCustomCategory();
         } else {
-            const catTitle = document.getElementById("level-category-title");
-            selectCategory(GAME_STATE.currentCategory, catTitle ? catTitle.textContent : "");
+            showCampaignLevelList(GAME_STATE.currentLevel);
         }
     });
 

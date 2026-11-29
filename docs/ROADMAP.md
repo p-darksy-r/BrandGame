@@ -47,6 +47,10 @@
 
 - Consulta manual da versão disponível dentro do jogo Windows, com verificação da assinatura do manifesto e acesso à página de versões nas duas edições.
 
+## Implementadas na versão 3.10.0
+
+- Avanço direto na campanha, repetição de níveis e salas pelo ecrã de resultado e regresso à página do nível em jogo.
+
 ## Próximas prioridades
 
 1. **Facilitar a instalação Windows.** Distribuir com um certificado publicamente reconhecido ou pela Microsoft Store e testar a instalação num PC sem o certificado de desenvolvimento.

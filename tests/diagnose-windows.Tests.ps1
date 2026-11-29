@@ -1,5 +1,7 @@
 ﻿# Copyright (c) 2026 p-darksy-r. BrandGame.
 $ErrorActionPreference = 'Stop'
+# PowerShell 5.1 exports Get-FileHash as a function when the utility module first loads.
+Import-Module Microsoft.PowerShell.Utility
 $diagnostic = Join-Path $PSScriptRoot '../scripts/diagnose-windows.ps1'
 $updaterPath = Join-Path $PSScriptRoot 'update.exe'
 $gamePath = Join-Path $PSScriptRoot 'app/BrandGame.exe'

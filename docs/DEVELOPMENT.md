@@ -71,7 +71,21 @@ O código, o README e as Releases ficam no mesmo repositório público `p-darksy
 
 Cada versão concluída recebe uma nova tag `vX.Y.Z` no commit correspondente do `main`, preservando as tags anteriores. Depois dos testes e do CI, cria a tag, envia-a e publica a Release com essa tag. A visibilidade pública permite ao atualizador descarregar os pacotes sem conta ou token GitHub.
 
-## Publicar apenas uma atualização do jogo
+## Publicar alterações que só afetam o jogo web
+
+A versão 3.10.0 usa os executáveis assinados que já foram distribuídos no ZIP Windows 3.9.0. O comportamento dos níveis vem dos ficheiros em `src/web`. O número da distribuição aparece dentro do jogo e em `app/build-info.json`.
+
+Num checkout limpo da versão a publicar, com as dependências instaladas, indica a pasta extraída do ZIP Windows oficial 3.9.0. Esta pasta tem de conter `update.exe` e `app/BrandGame.exe`.
+
+```powershell
+.\scripts\stage-web-release.ps1 -BaseInstallRoot 'D:\Downloads\BrandGame-3.9.0'
+.\scripts\verify-signatures.ps1
+.\scripts\package.ps1
+```
+
+A preparação verifica a origem dos binários e a compatibilidade das fontes nativas antes de montar a distribuição. O empacotamento assina o manifesto para que o atualizador possa verificar o ZIP completo. Quando as fontes nativas mudam, usa a compilação normal em `scripts/build.ps1`.
+
+## Publicar apenas uma atualização do jogo (3.9.0)
 
 A distribuição 3.9.0 usa o lançador oficial da 3.8.0. O SHA-256 desse `update.exe` é `f5e5f443d119f277a8c5f59d2d0fc88a3573fa2950e23d581b46e9a4518fc9b1`. O código do atualizador e o formato de distribuição continuam compatíveis.
 

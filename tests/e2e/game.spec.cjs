@@ -123,6 +123,7 @@ test('three wrong answers fail the level without unlocking it', async ({ page })
         await page.locator('#btn-feedback-next').click();
     }
     await expect(page.locator('#screen-report h2')).toHaveText('LEVEL FAILED');
+    await expect(page.locator('#report-failure-reason')).toHaveText('You ran out of lives.');
     expect(await page.evaluate(() => GAME_STATE.saveData.levelsUnlocked.tech)).toBe(1);
 });
 

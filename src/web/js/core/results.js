@@ -44,8 +44,12 @@ function normalizeProgressResults(data, result) {
     });
 }
 
+function minimumCorrectToPass(total) {
+    return Math.ceil(total * 0.75);
+}
+
 function earnedStars(correct, total, completed) {
-    if (!completed || !total || correct < Math.ceil(total * 0.75)) return 0;
+    if (!completed || !total || correct < minimumCorrectToPass(total)) return 0;
     if (correct === total) return 3;
     return correct / total >= 0.9 ? 2 : 1;
 }

@@ -28,15 +28,19 @@ function renderCategoryCards() {
 
 function selectCategory(catId, catLabel) {
     GAME_STATE.currentCategory = catId;
-    GAME_STATE.levelSelectPage = 0;
     const label = UI_CATEGORIES.find(cat => cat.id === catId)?.label || catLabel;
     const title = document.getElementById('level-category-title');
     if (title) title.textContent = t(label);
     const badge = document.getElementById('level-category-badge');
     if (badge) badge.textContent = t('Local collection');
+    showCampaignLevelList();
+}
+
+function showCampaignLevelList(level = 1) {
+    GAME_STATE.levelSelectPage = Math.floor((level - 1) / 10);
     const pageSelect = document.getElementById('select-level-page');
     if (pageSelect) {
-        pageSelect.value = '0';
+        pageSelect.value = String(GAME_STATE.levelSelectPage);
         pageSelect.parentElement?.classList.remove('hidden');
     }
     renderLevelButtonsList();

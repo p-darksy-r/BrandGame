@@ -1,6 +1,12 @@
 <!-- Copyright (c) 2026 p-darksy-r. BrandGame. -->
 # Validação
 
+## Versão 3.10.0
+
+- Passaram os 29 testes no Edge. A campanha avança do nível 10 para o 11, regressa à página 11–20 e termina no 100. Os testes também verificam o total de gravações, a recuperação das regras da sala personalizada e a conservação do recorde depois de uma tentativa falhada.
+- Num perfil de teste, o nível 11 de Alimentação foi jogado sem rede. Com três respostas certas em quatro, foi possível treinar a marca falhada e abrir o nível 12. A gravação coincidiu com a que existia no fim do nível 11.
+- Neste PC passaram 28 testes web, 51 verificações nativas, 21 testes do atualizador local, 5 de assinatura e 3 de diagnóstico. O Controlo de Aplicações bloqueou a execução do conjunto .NET de testes do atualizador online. O ensaio da distribuição num segundo Windows usa os ficheiros publicados. [Validação e downloads da versão 3.10.0](https://github.com/p-darksy-r/BrandGame/releases/tag/v3.10.0).
+
 ## Versão 3.9.0
 
 - Passaram 149 verificações locais e 25 testes no Edge. As definições mostram a versão instalada sem ligação. Os testes verificaram consulta por ação do jogador, manifestos inválidos, partilha de pedidos simultâneos, nova tentativa e comparação numérica de versões.

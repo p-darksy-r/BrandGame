@@ -1,6 +1,13 @@
 <!-- Copyright (c) 2026 p-darksy-r. BrandGame. -->
 # Histórico de versões
 
+## 3.10.0 — 2026-11-29
+
+- O resultado de uma vitória na campanha permite começar o nível seguinte. Podes repetir uma partida da campanha ou uma sala personalizada diretamente do resultado.
+- Em caso de derrota, o resultado indica se as vidas acabaram ou quantas respostas certas o nível exigia.
+- Ao voltar à lista da campanha, o jogo abre a página do nível em que estavas, incluindo quando passaste do nível 10 para o 11.
+- O pacote atualiza os ficheiros web e conserva os executáveis assinados do jogo 3.9.0 e do atualizador 3.8.0.
+
 ## 3.9.0 — 2026-11-27
 
 - As definições do jogo Windows permitem consultar a versão publicada no GitHub e comparar o manifesto assinado com a versão instalada. A consulta só usa a rede quando o jogador a pede.

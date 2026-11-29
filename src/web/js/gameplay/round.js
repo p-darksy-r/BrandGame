@@ -11,6 +11,13 @@ function startLevelAttempt(levelNum, brands) {
     GAME_STATE.lives = 3;
     GAME_STATE.activeBrands = brands;
     GAME_STATE.missedBrands = [];
+
+    const { currentCategory, saveData } = GAME_STATE;
+    const label = currentCategory === 'custom'
+        ? saveData.customLevels[levelNum].name
+        : t(UI_CATEGORIES.find(category => category.id === currentCategory).label) + ' · ' + t('Level {level}', { level: levelNum });
+    document.getElementById('gameplay-level-context').textContent = label;
+    document.getElementById('report-level-context').textContent = label;
     showScreen("screen-gameplay");
     loadNextBrand();
 }
