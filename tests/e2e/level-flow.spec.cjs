@@ -124,7 +124,22 @@ test('retry reopens the same custom room with its timer, theme and score rules',
     const first = await savedResult(page);
     expect(first.data.customScore).toBeGreaterThan(0);
     await expect(page.locator('#report-level-context')).toHaveText('A segunda sala');
-    await page.getByRole('button', { name: 'Repetir sala' }).click();
+    const replay = page.getByRole('button', { name: 'Repetir sala' });
+    await page.mouse.move(0, 0);
+    await replay.scrollIntoViewIfNeeded();
+    const box = await replay.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, Math.ceil(box.y + box.height) - 1);
+    // At the bottom pixel the button must stay under the pointer on every frame.
+    const topPositions = await replay.evaluate(async button => {
+        const positions = [];
+        for (let frame = 0; frame < 4; frame++) {
+            await new Promise(requestAnimationFrame);
+            positions.push(button.getBoundingClientRect().top);
+        }
+        return positions;
+    });
+    expect(topPositions).toEqual(Array(4).fill(box.y));
+    await replay.click();
     await expect(page.locator('#gameplay-level-context')).toHaveText('A segunda sala');
     await expect(page.locator('#logo-image')).toHaveAttribute('src', /\/apple\.svg$/);
     await expect(page.locator('body')).toHaveClass(/theme-matrix-green/);

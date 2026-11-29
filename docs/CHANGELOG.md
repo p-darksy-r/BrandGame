@@ -4,6 +4,7 @@
 ## 3.10.0 — 2026-11-29
 
 - O resultado de uma vitória na campanha permite começar o nível seguinte. Podes repetir uma partida da campanha ou uma sala personalizada diretamente do resultado.
+- Os botões mantêm a posição quando o ponteiro está no seu limite, para ser mais fácil clicar em Continuar.
 - Em caso de derrota, o resultado indica se as vidas acabaram ou quantas respostas certas o nível exigia.
 - Ao voltar à lista da campanha, o jogo abre a página do nível em que estavas, incluindo quando passaste do nível 10 para o 11.
 - O pacote atualiza os ficheiros web e conserva os executáveis assinados do jogo 3.9.0 e do atualizador 3.8.0.
